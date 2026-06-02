@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LaundryHub Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#003211",
+                    "primary-fixed": "#dce1ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#2d4965",
+                    "surface-container": "#edeeef",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f3f4f5",
+                    "tertiary-fixed": "#6bff8f",
+                    "secondary-fixed": "#d0e4ff",
+                    "inverse-primary": "#b6c4ff",
+                    "primary": "#00236f",
+                    "secondary": "#45607e",
+                    "on-error": "#ffffff",
+                    "background": "#f8f9fa",
+                    "surface-tint": "#4059aa",
+                    "outline": "#757682",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed": "#00164e",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "tertiary-container": "#004b1e",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#adc9eb",
+                    "on-tertiary-fixed": "#002109",
+                    "on-surface-variant": "#444651",
+                    "on-primary-fixed-variant": "#264191",
+                    "surface-bright": "#f8f9fa",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-container": "#c1dcff",
+                    "primary-container": "#1e3a8a",
+                    "on-secondary-container": "#46617f",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "outline-variant": "#c5c5d3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#001d35",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "on-primary-container": "#90a8ff",
+                    "on-tertiary-container": "#22c55e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xl": "40px",
+                    "max-width": "1280px",
+                    "sm": "8px",
+                    "margin-desktop": "32px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "2xl": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9fa;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        border: 1px solid #E2E8F0;
+      }
+      .elevation-1 {
+        shadow-[0px_4px_20px_rgba(30,58,138,0.05)];
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c5c5d3;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Admin SideNavBar Shell -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-screen py-lg px-md border-r bg-surface-container-high dark:bg-surface-container-lowest shadow-[0px_4px_20px_rgba(30,58,138,0.05)] w-72 z-50">
+<div class="mb-xl px-md">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Admin Console</h1>
+<p class="text-label-sm text-on-surface-variant">LaundryHub Operations</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Analytics Active -->
+<a class="flex items-center gap-md bg-primary text-on-primary rounded-lg px-md py-sm font-bold shadow-sm scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-primary-fixed dark:hover:bg-primary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-primary-fixed dark:hover:bg-primary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-primary-fixed dark:hover:bg-primary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:text-primary dark:hover:text-primary-fixed transition-colors hover:bg-primary-fixed dark:hover:bg-primary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-md glass-card rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a confident African male executive wearing a modern corporate suit, set against a blurred light-filled office background. The photography style is high-end corporate with soft, natural lighting that emphasizes trust and leadership. The overall color palette is warm and professional, matching a clean tech startup aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbCI2g2wW-Wsg9hDp8wnjbK8Id3PpxFiCxUePvUEPeRaXFUkCx5D0s9eVrgSMtnyN5FDTYiTkJupBT1TzeI26iJtw_rfDDmcrTGGap2D8GFNy09MVXYrLwqT_4md0Mh0XmBZhRPX5BraOHEl0uhcCn1LlFuSTr732MfdPDYXrm1Y5dOkqkwIgsVslGhCc_zHhLpSeOuv6SZoKL9pUbHSapuG_AzVGmJjWoXtAowqXfeJnqsUIW-SQNn9uDh01Xo6RsU02emO5B-Efk"/>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Kwame Mensah</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Lead Administrator</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 min-h-screen pb-2xl">
+<!-- TopAppBar Context -->
+<header class="h-20 flex items-center justify-between px-margin-desktop bg-surface dark:bg-surface-dim shadow-[0px_4px_20px_rgba(30,58,138,0.05)] sticky top-0 z-40">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Analytics Overview</h2>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<input class="bg-surface-container-low border border-outline-variant rounded-full px-xl py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none w-64" placeholder="Search orders..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-2 text-outline" data-icon="search">search</span>
+</div>
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<div class="px-margin-desktop py-lg space-y-lg">
+<!-- Bento Stat Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(30,58,138,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="shopping_basket">shopping_basket</span>
+</div>
+<span class="text-on-tertiary-container font-label-sm bg-tertiary-container/10 px-2 py-1 rounded">+12%</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Total Orders</p>
+<h3 class="text-headline-lg font-headline-lg">1,240</h3>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(30,58,138,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="text-on-tertiary-container font-label-sm bg-tertiary-container/10 px-2 py-1 rounded">+8.4%</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Revenue</p>
+<h3 class="text-headline-lg font-headline-lg">GH₵ 42,000</h3>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(30,58,138,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="group">group</span>
+</div>
+<span class="text-on-tertiary-container font-label-sm bg-tertiary-container/10 px-2 py-1 rounded">+5%</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Active Customers</p>
+<h3 class="text-headline-lg font-headline-lg">850</h3>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(30,58,138,0.05)] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<span class="text-on-tertiary-container font-label-sm bg-tertiary-container/10 px-2 py-1 rounded">+18%</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Completed Deliveries</p>
+<h3 class="text-headline-lg font-headline-lg">1,100</h3>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Line Chart Mockup -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(30,58,138,0.05)]">
+<div class="flex justify-between items-center mb-xl">
+<h4 class="font-headline-sm text-headline-sm text-primary">Revenue Trend (30 Days)</h4>
+<button class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant border border-outline-variant px-md py-1 rounded-lg">
+                            Export <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</button>
+</div>
+<div class="h-64 flex items-end justify-between gap-1 relative">
+<!-- Simplified Visual Representation of a Line Chart -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[200px]" data-icon="show_chart">show_chart</span>
+</div>
+<div class="w-4 bg-primary-container/20 rounded-t h-1/4"></div>
+<div class="w-4 bg-primary-container/30 rounded-t h-2/4"></div>
+<div class="w-4 bg-primary-container/40 rounded-t h-3/5"></div>
+<div class="w-4 bg-primary rounded-t h-4/5"></div>
+<div class="w-4 bg-primary-container/30 rounded-t h-2/5"></div>
+<div class="w-4 bg-primary rounded-t h-3/4"></div>
+<div class="w-4 bg-primary rounded-t h-full"></div>
+<div class="w-4 bg-primary-container/40 rounded-t h-2/4"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-1/4"></div>
+<div class="w-4 bg-primary-container/50 rounded-t h-3/4"></div>
+<div class="w-4 bg-primary rounded-t h-5/6"></div>
+<div class="w-4 bg-primary-container/20 rounded-t h-1/4"></div>
+<div class="w-4 bg-primary rounded-t h-4/6"></div>
+</div>
+<div class="flex justify-between mt-md px-1 text-label-sm text-on-surface-variant">
+<span>Day 1</span>
+<span>Day 10</span>
+<span>Day 20</span>
+<span>Today</span>
+</div>
+</div>
+<!-- Pie Chart Mockup -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(30,58,138,0.05)] flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-xl">Service Distribution</h4>
+<div class="flex-1 flex items-center justify-center relative">
+<div class="w-48 h-48 rounded-full border-[16px] border-primary flex items-center justify-center relative">
+<div class="absolute inset-0 w-full h-full rounded-full border-[16px] border-secondary border-l-transparent border-b-transparent border-r-transparent transform rotate-45"></div>
+<div class="absolute inset-0 w-full h-full rounded-full border-[16px] border-tertiary-fixed-dim border-t-transparent border-l-transparent border-b-transparent transform -rotate-12"></div>
+<div class="text-center">
+<span class="font-headline-md text-headline-md block">72%</span>
+<span class="text-label-sm text-on-surface-variant">Wash &amp; Fold</span>
+</div>
+</div>
+</div>
+<div class="mt-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-primary"></span> Wash &amp; Fold</span>
+<span class="font-bold">72%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-secondary"></span> Dry Cleaning</span>
+<span class="font-bold">18%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></span> Ironing Only</span>
+<span class="font-bold">10%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Table and Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-lg">
+<!-- Orders Table -->
+<div class="lg:col-span-3 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(30,58,138,0.05)] overflow-hidden">
+<div class="p-lg flex justify-between items-center border-b border-outline-variant">
+<h4 class="font-headline-sm text-headline-sm text-primary">Recent Orders</h4>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-lg py-md">Customer</th>
+<th class="px-lg py-md">Date</th>
+<th class="px-lg py-md">Service</th>
+<th class="px-lg py-md">Status</th>
+<th class="px-lg py-md">Payment</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md font-label-md">Ama Serwaa</td>
+<td class="px-lg py-md text-on-surface-variant font-body-md">Oct 24, 2023</td>
+<td class="px-lg py-md font-body-md">Wash &amp; Fold</td>
+<td class="px-lg py-md">
+<select class="bg-secondary-container/30 text-on-secondary-container border-none rounded-lg px-2 py-1 text-label-sm font-label-sm focus:ring-0">
+<option>In Progress</option>
+<option>Ready</option>
+<option>Delivered</option>
+</select>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-tertiary-container/10 text-on-tertiary-container rounded-lg text-label-sm font-label-sm">Paid</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md font-label-md">Kofi Annan</td>
+<td class="px-lg py-md text-on-surface-variant font-body-md">Oct 24, 2023</td>
+<td class="px-lg py-md font-body-md">Dry Cleaning</td>
+<td class="px-lg py-md">
+<select class="bg-primary-fixed text-on-primary-fixed border-none rounded-lg px-2 py-1 text-label-sm font-label-sm focus:ring-0">
+<option>Ready</option>
+<option>In Progress</option>
+<option>Delivered</option>
+</select>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-tertiary-container/10 text-on-tertiary-container rounded-lg text-label-sm font-label-sm">Paid</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md font-label-md">Abena Osei</td>
+<td class="px-lg py-md text-on-surface-variant font-body-md">Oct 23, 2023</td>
+<td class="px-lg py-md font-body-md">Wash &amp; Iron</td>
+<td class="px-lg py-md">
+<select class="bg-surface-container-high text-on-surface-variant border-none rounded-lg px-2 py-1 text-label-sm font-label-sm focus:ring-0">
+<option>Processing</option>
+<option>Ready</option>
+<option>Delivered</option>
+</select>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-error-container/20 text-on-error-container rounded-lg text-label-sm font-label-sm">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md font-label-md">Yaw Boakye</td>
+<td class="px-lg py-md text-on-surface-variant font-body-md">Oct 23, 2023</td>
+<td class="px-lg py-md font-body-md">Wash &amp; Fold</td>
+<td class="px-lg py-md">
+<select class="bg-secondary-container/30 text-on-secondary-container border-none rounded-lg px-2 py-1 text-label-sm font-label-sm focus:ring-0">
+<option>Delivered</option>
+<option>Ready</option>
+<option>In Progress</option>
+</select>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-tertiary-container/10 text-on-tertiary-container rounded-lg text-label-sm font-label-sm">Paid</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(30,58,138,0.05)]">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-lg">Recent Activity</h4>
+<div class="space-y-md">
+<!-- Activity Item 1 -->
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="person_add">person_add</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">New customer signup</p>
+<p class="text-label-sm text-on-surface-variant">John Teye just joined</p>
+<span class="text-xs text-outline">2 mins ago</span>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" data-icon="payments">payments</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Payment confirmed</p>
+<p class="text-label-sm text-on-surface-variant">GH₵ 150.00 from Ama S.</p>
+<span class="text-xs text-outline">15 mins ago</span>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Order #4421 completed</p>
+<p class="text-label-sm text-on-surface-variant">Assigned to Driver: Yaw</p>
+<span class="text-xs text-outline">45 mins ago</span>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="person_add">person_add</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">New customer signup</p>
+<p class="text-label-sm text-on-surface-variant">Gloria Mills registered</p>
+<span class="text-xs text-outline">1 hour ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Ghana Regional Stats / Map Placeholder -->
+<section class="px-margin-desktop mt-lg">
+<div class="bg-primary text-on-primary p-xl rounded-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-xl">
+<!-- Abstract Background Ornament -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10 max-w-xl">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-md">Operational Growth in Accra</h3>
+<p class="font-body-md text-body-md opacity-90 mb-lg">We've seen a 25% increase in orders from the East Legon and Cantonments areas this month. Consider allocating more pickup vehicles to these zones.</p>
+<div class="flex gap-md">
+<div class="bg-primary-container p-md rounded-xl text-center flex-1">
+<span class="block font-headline-md text-headline-md">480</span>
+<span class="text-label-sm">Active in Accra</span>
+</div>
+<div class="bg-primary-container p-md rounded-xl text-center flex-1">
+<span class="block font-headline-md text-headline-md">120</span>
+<span class="text-label-sm">Active in Kumasi</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 w-full md:w-80 h-48 bg-surface-container rounded-xl overflow-hidden shadow-xl border border-outline-variant">
+<img alt="Ghana Map Visualization" class="w-full h-full object-cover" data-alt="A stylized, clean digital map of Accra, Ghana, showing highlighted delivery zones in glowing blue and green dots. The map has a high-tech interface feel, with minimalist typography and soft ambient shadows, emphasizing the technical sophistication of a modern logistics dashboard." data-location="Accra" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrOlPV_CzQGKnHI_w-ZiKocru8C27eACysMUB5SBb2wkxfYTK5mqdJOeFv0LcQi1nnxkwD_jzD9uZKoPYauMqQo1dqZZQyac3cPGVGuK7apllElszZusrxSRWbraPmTvT7WDhvaqoyt2Xi_uc9TMpC7dUJEo1dsFz37MWejnRU7tX2fhrLymQ5_wVCaTkAYDh75UGHW-uExzpsKLKJ5N45dNwHwH7FjN8lRGeClU-wdSaB2Py6tN0uIMAajzOB2kcT8waqJwVwJtD"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-4xl" data-icon="map">map</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Admin Footer -->
+<footer class="lg:ml-72 w-full py-2xl px-margin-desktop md:px-margin-desktop max-w-max-width mx-auto flex flex-col md:flex-row justify-between gap-lg bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-sm">
+<h5 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">LaundryHub</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 LaundryHub Ghana. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-xl">
+<div class="space-y-sm">
+<p class="font-label-md text-label-md font-bold text-primary">Resources</p>
+<ul class="space-y-base text-label-sm text-on-surface-variant">
+<li class="hover:text-primary cursor-pointer transition-colors">Documentation</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Help Center</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Privacy Policy</li>
+</ul>
+</div>
+<div class="space-y-sm">
+<p class="font-label-md text-label-md font-bold text-primary">Contact</p>
+<ul class="space-y-base text-label-sm text-on-surface-variant">
+<li class="hover:text-primary cursor-pointer transition-colors">Email Support</li>
+<li class="hover:text-primary cursor-pointer transition-colors">+233 24 000 0000</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Ghana Locations</li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- FAB for quick action (Admin task) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>
